@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /drivers/{driverId} {
+      allow read, delete: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100
+        && request.resource.data.plate is string
+        && request.resource.data.plate.size() > 0 && request.resource.data.plate.size() <= 20;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

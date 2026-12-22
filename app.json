@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Trasy",
+    "slug": "delivery-routes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#000000",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.deliveryroutes"
+    },
+    "android": {
+      "package": "com.example.deliveryroutes",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "./plugins/withAndroidQueries",
+      "expo-sharing"
+    ]
+  }
+}
