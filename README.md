@@ -10,7 +10,7 @@ Aplikacja mobilna do codziennych dostaw. Biuro układa trasę, a kierowca widzi 
 
 *Zrzuty pokazują tryb demo. Wszystkie dane są fikcyjne.*
 
-## Co potrafi
+## Funkcje
 
 **Kierowca**
 - podgląd trasy na mapie i nawigacja do punktu w Google Maps
@@ -25,9 +25,20 @@ Aplikacja mobilna do codziennych dostaw. Biuro układa trasę, a kierowca widzi 
 - przekazanie trwającej trasy innemu kierowcy
 - raport PDF z rozliczeniem
 
-## Technologie
+## Uruchomienie
 
-React Native, Expo, Firebase (Firestore, Auth), Leaflet i OpenStreetMap, EAS Build.
+```bash
+npm install
+npx expo start
+```
+
+Bez konfiguracji aplikacja działa w trybie demo: login `demo`, hasło `demo`, a dane zostają na urządzeniu. Aby włączyć synchronizację, skopiuj `.env.example` do `.env` i wpisz dane własnego projektu Firebase. Reguły bazy są w `firestore.rules`.
+
+```bash
+npx eas-cli build -p android --profile preview       # plik .apk
+```
+
+## Jak to działa
 
 ```mermaid
 flowchart LR
@@ -43,22 +54,22 @@ Ciekawsze miejsca w kodzie:
 - `src/store.js`: zapis w transakcjach, dzięki czemu edycja trasy w biurze nie kasuje postępu kierowcy
 - `src/utils.js`: harmonogram, okna dostaw i rozliczenie gotówki, pokryte testami
 
-## Uruchomienie
-
-```bash
-npm install
-npx expo start
-```
-
-Bez konfiguracji aplikacja działa w trybie demo: login `demo`, hasło `demo`, a dane zostają na urządzeniu. Aby włączyć synchronizację, skopiuj `.env.example` do `.env` i wpisz dane własnego projektu Firebase. Reguły bazy są w `firestore.rules`.
-
-```bash
-npm test                                             # testy logiki
-npx eas-cli build -p android --profile preview       # plik .apk
-```
-
-## Bezpieczeństwo
+## Ograniczenia
 
 To wersja demonstracyjna na fikcyjnych danych. Znane ograniczenia:
 - Logowanie dyspozytora jest sprawdzane w aplikacji, a zmienne `EXPO_PUBLIC_*` trafiają do pliku APK. Do użytku produkcyjnego trzeba przenieść je do Firebase Authentication z rolami.
 - Reguły Firestore wymagają zalogowania (także anonimowego), ale nie rozróżniają jeszcze kierowcy i dyspozytora.
+
+## Testy
+
+```bash
+npm test
+```
+
+## Technologie
+
+React Native, Expo, Firebase (Firestore, Auth), Leaflet i OpenStreetMap, EAS Build.
+
+---
+
+[Więcej moich projektów](https://github.com/Kacpero1406)
